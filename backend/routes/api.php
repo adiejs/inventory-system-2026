@@ -2,7 +2,24 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Auth\AuthController;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+// Public Routes (Tidak perlu token)
+Route::post('/login', [AuthController::class, 'login']);
+
+// Protected Routes (Wajib bawa Bearer Token)
+Route::middleware('auth:sanctum')->group(function () {
+    
+    Route::post('/logout', [AuthController::class, 'logout']);
+    
+    // Endpoint untuk mengambil data user yang sedang login (berguna untuk Next.js nanti)
+    Route::get('/me', function (Request $request) {
+        $user = $request->user();
+        $user->roles = $user->getRoleNames();
+        return response()->json([
+            'success' => true,
+            'data' => $user
+        ]);
+    });
+    
+});
