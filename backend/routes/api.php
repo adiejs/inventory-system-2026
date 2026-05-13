@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\CategoryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\AuthController;
@@ -21,5 +22,8 @@ Route::middleware('auth:sanctum')->group(function () {
             'data' => $user
         ]);
     });
+
+    // API Resource otomatis meng-generate route index, store, show, update, destroy
+    Route::apiResource('categories', CategoryController::class);
     
 });
