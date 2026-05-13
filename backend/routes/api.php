@@ -13,7 +13,7 @@ Route::middleware('auth:sanctum')->group(function () {
     
     Route::post('/logout', [AuthController::class, 'logout']);
     
-    // Endpoint untuk mengambil data user yang sedang login (berguna untuk Next.js nanti)
+    // Endpoint untuk mengambil data user yang sedang login
     Route::get('/me', function (Request $request) {
         $user = $request->user();
         $user->roles = $user->getRoleNames();
@@ -23,7 +23,9 @@ Route::middleware('auth:sanctum')->group(function () {
         ]);
     });
 
-    // API Resource otomatis meng-generate route index, store, show, update, destroy
+    // API Resource Categories
     Route::apiResource('categories', CategoryController::class);
+    // API Resource Products
+    Route::apiResource('products', App\Http\Controllers\Api\ProductController::class);
     
 });
