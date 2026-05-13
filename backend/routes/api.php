@@ -27,5 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('categories', CategoryController::class);
     // API Resource Products
     Route::apiResource('products', App\Http\Controllers\Api\ProductController::class);
+    // API Resource Stock Mutations
+    Route::post('stock-mutations', [App\Http\Controllers\Api\StockMutationController::class, 'store']);
     
 });

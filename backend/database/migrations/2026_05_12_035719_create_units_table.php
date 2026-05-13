@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('units', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('symbol', 10)->comment('Contoh: Pcs, Kg, Cup');
             $table->timestamps();
         });
     }
